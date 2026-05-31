@@ -466,7 +466,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
         filters.hrFilterId = hrIdStr as string;
       }
 
-      if (userRole === 'hr' || userRole === 'tech-support') {
+      if (userRole === 'tech-support') {
         filters.unassigned = true;
         // Fetch current user to determine visibility scope for assigned leads
         const currentUser = await storage.getUser(userId);
@@ -3437,8 +3437,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
         userRole = currentUser?.role || 'hr';
       }
 
-      if (userRole !== 'manager' && userRole !== 'admin') {
-        return res.status(403).json({ message: "Insufficient permissions to delete lead" });
+      if (!['manager', 'admin', 'hr'].includes(userRole)) {
+        return res.status(403).json({ message: "Insufficient permissions to export data" });
       }
 
       const { status, hrId, accountsId, fromDate, toDate, format = 'csv' } = req.query;
@@ -3482,6 +3482,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
           location: lead.location || '',
           degree: lead.degree || '',
           domain: lead.domain || '',
+          collegeName: lead.collegeName || '',
+          department: lead.department || '',
+          yearOfPassing: lead.yearOfPassing || '',
 
           // Walk-in Information (ensure these are included)
           'Walk-in Date': walkinDateFormatted,
@@ -3531,6 +3534,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
 
         // Create leads sheet
         const ws = xlsx.utils.json_to_sheet(exportData);
+        // Set column widths for better alignment
+        ws['!cols'] = [
+          { wch: 20 }, // Name
+          { wch: 30 }, // Email
+          { wch: 15 }, // Phone
+          { wch: 20 }, // College
+          { wch: 15 }, // Department
+          { wch: 12 }, // Year of Passing
+          { wch: 20 }, // Domain
+          { wch: 20 }, // HR Name
+          { wch: 15 }, // Walk-in Date
+          { wch: 15 }, // Walk-in Time
+          { wch: 15 }, // Session Days
+          { wch: 12 }, // Timing
+          { wch: 18 }, // Registration Amount
+          { wch: 15 }, // Partial Amount
+          { wch: 15 }, // Concession
+          { wch: 15 }, // Pending Amount
+          { wch: 15 }, // Collected Amount
+          { wch: 12 }, // Transaction Number
+          { wch: 12 } // Status
+        ];
         xlsx.utils.book_append_sheet(wb, ws, 'Leads');
 
         const buffer = xlsx.write(wb, { type: 'buffer', bookType: 'xlsx' });

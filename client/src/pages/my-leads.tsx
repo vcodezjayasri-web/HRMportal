@@ -728,7 +728,7 @@ export default function MyLeadsPage() {
                   data-testid="input-search-leads"
                 />
               </div>
-              {user?.role !== 'hr' && (
+              {true && (
                 <Select value={statusFilter} onValueChange={setStatusFilter}>
                   <SelectTrigger
                     className="w-full sm:w-48"

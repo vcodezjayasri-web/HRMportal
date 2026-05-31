@@ -37,7 +37,7 @@ export default function Reports() {
   }, [isAuthenticated, isLoading, toast]);
 
   // Check if user has admin or manager role
-  if ((user as any)?.role !== 'admin' && (user as any)?.role !== 'manager') {
+  if ((user as any)?.role !== 'admin' && (user as any)?.role !== 'manager' && (user as any)?.role !== 'hr') {
     return (
       <>
         <div className="flex-1 flex items-center justify-center min-w-0">

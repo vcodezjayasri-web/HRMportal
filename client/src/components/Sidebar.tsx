@@ -234,7 +234,7 @@ export default function Sidebar() {
       href: "/reports",
       icon: FileText,
       current: location === "/reports",
-      roleRequired: ["admin", "manager"],
+      roleRequired: ["admin", "manager", "hr"],
     },
     {
       name: "Audit Trail",

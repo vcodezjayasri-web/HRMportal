@@ -189,7 +189,6 @@ export default function Leads() {
                 <Search className="absolute left-3 top-3 h-4 w-4 text-muted-foreground" />
               </div>
 
-              {(user as any)?.role !== 'hr' && (
                 <Select value={filters.status} onValueChange={(value) => handleFilterChange('status', value)}>
                   <SelectTrigger className="w-40" data-testid="select-status-filter">
                     <SelectValue placeholder="All Status" />
@@ -206,11 +205,10 @@ export default function Leads() {
                     <SelectItem value="dropped">Dropped</SelectItem>
                   </SelectContent>
                 </Select>
-              )}
 
 
-              {/* HR filter - only show for managers/admins/team_lead, not for accounts or hr */}
-              {(user as any)?.role !== 'accounts' && (user as any)?.role !== 'hr' && (
+              {/* HR filter - only show for managers/admins/team_lead, not for accounts */}
+              {(user as any)?.role !== 'accounts' && (
                 Array.isArray(hrUsers) ? (
                   <Select value={filters.hrId} onValueChange={(value) => handleFilterChange('hrId', value)}>
                     <SelectTrigger className="w-40" data-testid="select-hr-filter">
